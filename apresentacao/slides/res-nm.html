@@ -1,0 +1,16 @@
+<section id="res-nm" class="alt">
+<div class="head">
+<p class="eyebrow">(e) Resultados · variáveis vs. restrições</p>
+<h2>Restrições custam mais caro que variáveis</h2>
+</div>
+<div class="row" style="gap:48px; align-items:center; flex:1">
+<div class="figure rise" style="--i:0"><img src="../../images/benchmark_variaveis_restricoes.png" alt="Dois gráficos. À esquerda, iterações médias quando só N varia (M = 50) e quando só M varia (N = 50): as duas curvas sobem de forma parecida, de cerca de 10 a cerca de 64. À direita, tempo em escala log: com M = 400 o tempo chega a 29 ms, enquanto com N = 400 fica em 3,6 ms." style="width:1000px; height:384px"></div>
+<div class="col grow" style="gap:20px">
+<div class="card rise" style="--i:1; gap:8px"><p class="label">Iterações</p><p class="body">Parecidas: de 7 a 64 variando N, de 10 a 63 variando M.</p></div>
+<div class="card accent rise" style="--i:2; gap:8px"><p class="label">Tempo com 400</p><p class="body"><b>N = 400:</b> 3,6 ms<br><b>M = 400:</b> 29 ms, 8× mais</p></div>
+<div class="card rise" style="--i:3; gap:8px"><p class="label">Por quê</p><p class="body">Cada restrição soma uma linha <b>e</b> uma coluna (a folga) ao tableau.</p></div>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção · tempos medidos no nosso computador</p><div class="pageno"></div></div>
+<aside>Separando os efeitos: o número de iterações sobe de forma muito parecida quer a gente aumente só os produtos, quer só os recursos. Mas o tempo não: com 400 restrições foram 29 milissegundos, oito vezes mais que com 400 variáveis. O motivo está no tableau: uma variável nova acrescenta só uma coluna, enquanto uma restrição nova acrescenta uma linha e também uma coluna, a da sua folga. Cada pivoteamento fica bem mais caro. Curiosidade: com M = 400, o HiGHS já é mais rápido que o nosso.</aside>
+</section>

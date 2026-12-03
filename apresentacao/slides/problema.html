@@ -1,0 +1,24 @@
+<section id="problema">
+<div class="head">
+<p class="eyebrow">O problema</p>
+<h2>Quanto produzir de cada produto?</h2>
+</div>
+<div class="split">
+<div class="card accent rise" style="--i:0; justify-content:center; gap:28px">
+<p class="label">Modelo de programação linear</p>
+<p class="math"><i>max</i>  Σ pᵢ xᵢ</p>
+<p class="math"><i>s.a.</i>  Σ aₖᵢ xᵢ ≤ Cₖ ,  k = 1, …, M</p>
+<p class="math">xᵢ ≥ 0 ,  i = 1, …, N</p>
+<p class="small">Equações (7), (8) e (9) do enunciado.</p>
+</div>
+<div class="col" style="justify-content:center; gap:20px">
+<div class="row rise" style="--i:1; align-items:baseline"><p class="math-sm hl" style="width:110px">N, M</p><p class="lead">produtos e recursos limitados</p></div>
+<div class="row rise" style="--i:2; align-items:baseline"><p class="math-sm hl" style="width:110px">pᵢ</p><p class="lead">lucro por unidade do produto i</p></div>
+<div class="row rise" style="--i:3; align-items:baseline"><p class="math-sm hl" style="width:110px">aₖᵢ</p><p class="lead">quanto do recurso k uma unidade de i consome</p></div>
+<div class="row rise" style="--i:4; align-items:baseline"><p class="math-sm hl" style="width:110px">Cₖ</p><p class="lead">disponibilidade total do recurso k</p></div>
+<div class="row rise" style="--i:5; align-items:baseline"><p class="math-sm hl" style="width:110px">xᵢ</p><p class="lead">quantidade produzida: a decisão</p></div>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>O modelo é o clássico de mix de produção. Cada produto dá um lucro por unidade e gasta um pouco de cada recurso, como horas de máquina, matéria-prima ou mão de obra. Cada recurso tem um limite. Queremos escolher as quantidades x_i que maximizam o lucro total sem estourar nenhum recurso. Objetivo e restrições são lineares, então é um problema de programação linear.</aside>
+</section>

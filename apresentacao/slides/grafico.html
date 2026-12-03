@@ -1,0 +1,22 @@
+<section id="grafico" class="alt">
+<div class="head">
+<p class="eyebrow">(a) Método gráfico</p>
+<h2>O ótimo está num vértice da região viável</h2>
+</div>
+<div class="split-wide">
+<div class="figure rise" style="--i:0"><img src="../../images/metodo_grafico.png" alt="Região viável do problema inicial com as retas das duas restrições, os quatro vértices com seus valores de Z, a curva de nível ótima Z = 38 e as setas do caminho do Simplex de (0,0) a (5,0) e a (4,2)" style="width:740px; height:592px"></div>
+<div class="col" style="gap:28px">
+<table class="t rise" style="--i:1">
+<tr class="hdr"><th style="width:40%">Vértice</th><th style="width:30%; text-align:right">(x₁, x₂)</th><th style="text-align:right">Z</th></tr>
+<tr><td>V₁ origem</td><td style="text-align:right">(0, 0)</td><td style="text-align:right">0</td></tr>
+<tr><td>V₂</td><td style="text-align:right">(5, 0)</td><td style="text-align:right">35</td></tr>
+<tr class="win"><td>V₃ ótimo</td><td style="text-align:right">(4, 2)</td><td style="text-align:right">38</td></tr>
+<tr><td>V₄</td><td style="text-align:right">(0, 4)</td><td style="text-align:right">20</td></tr>
+</table>
+<p class="lead rise" style="--i:2">V₃ é a interseção de 2x₁ + x₂ = 10 com x₁ + 2x₂ = 8.</p>
+<p class="small rise" style="--i:3">Teorema fundamental da PL: se há ótimo finito, ele ocorre em um vértice.</p>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Com duas variáveis dá para desenhar. Cada restrição é uma reta; a região viável é o polígono verde. Pelo teorema fundamental da programação linear, basta olhar os vértices. Avaliando Z nos quatro, o maior é 38, no ponto (4, 2), que é a interseção das duas retas. A linha vermelha tracejada é a curva de nível Z = 38: ela só toca a região nesse vértice. As setas roxas já antecipam o caminho do Simplex, que vem no próximo slide.</aside>
+</section>

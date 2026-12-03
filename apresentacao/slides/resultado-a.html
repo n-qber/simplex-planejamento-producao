@@ -1,0 +1,18 @@
+<section id="resultado-a" class="dark" data-transition="fade">
+<div class="head">
+<p class="eyebrow" style="color:#F2A65A">Resultado do item (a)</p>
+<h2>Os dois métodos concordam</h2>
+</div>
+<div class="row rise" style="--i:0; gap:120px; align-items:flex-end">
+<div class="col" style="gap:8px"><p class="big" style="color:#F2A65A">x* = (4, 2)</p><p class="lead">4 unidades do produto 1 e 2 do produto 2</p></div>
+<div class="col" style="gap:8px"><p class="big" style="color:#F2A65A">Z* = 38</p><p class="lead">lucro máximo</p></div>
+</div>
+<div class="grow"></div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px; border-top:2px solid #3C4E68; padding-top:36px">
+<div class="col rise" style="--i:1; gap:8px"><h3>2 iterações</h3><p class="lead" style="font-size:28px">(0,0) → (5,0) → (4,2), sempre por arestas da região.</p></div>
+<div class="col rise" style="--i:2; gap:8px"><h3>Recursos saturados</h3><p class="lead" style="font-size:28px">s₁ = s₂ = 0: os dois recursos são usados por inteiro.</p></div>
+<div class="col rise" style="--i:3; gap:8px"><h3>Preços-sombra 3 e 1</h3><p class="lead" style="font-size:28px">Uma unidade a mais do recurso 1 renderia +3; do recurso 2, +1.</p></div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Resumo do item (a): os dois métodos dão o mesmo ótimo, produzir 4 do produto 1 e 2 do produto 2, com lucro 38. O Simplex chegou lá em duas iterações, andando por vértices vizinhos. As duas folgas terminam em zero, então os dois recursos estão no limite. E os coeficientes das folgas na linha Z final são os preços-sombra: quanto o lucro subiria com uma unidade a mais de cada recurso. Isso é útil para decidir qual recurso vale a pena ampliar.</aside>
+</section>

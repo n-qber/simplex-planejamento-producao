@@ -1,0 +1,22 @@
+<section id="gerador">
+<div class="head">
+<p class="eyebrow">(d) Geração de problemas</p>
+<h2>Instâncias aleatórias, sempre viáveis e limitadas</h2>
+</div>
+<div class="split" style="grid-template-columns:1.1fr 1fr; align-items:center">
+<table class="t rise" style="--i:0; font-size:30px">
+<tr class="hdr"><th style="width:34%">Dado</th><th>Como é gerado</th></tr>
+<tr><td>Lucros pᵢ</td><td>uniforme em [1, 20]</td></tr>
+<tr><td>Consumos aₖᵢ</td><td>uniforme em [0,5; 10]</td></tr>
+<tr><td>Capacidades Cₖ</td><td>(soma da linha k de A) × U(0,4; 0,8)</td></tr>
+<tr><td>Sementes</td><td>fixas: resultados reprodutíveis</td></tr>
+</table>
+<div class="col" style="gap:24px">
+<div class="card blue-top rise" style="--i:1"><p class="label" style="color:#2F6DB5">Viável</p><p class="body">C ≥ 0, então produzir nada (x = 0) sempre cabe nos recursos.</p></div>
+<div class="card blue-top rise" style="--i:2"><p class="label" style="color:#2F6DB5">Limitado</p><p class="body">Todo aₖᵢ &gt; 0: nenhum produto cresce sem gastar recurso.</p></div>
+<div class="card blue-top rise" style="--i:3"><p class="label" style="color:#2F6DB5">Restrições relevantes</p><p class="body">Escalar Cₖ pela soma da linha evita restrições sempre frouxas ou apertadas demais.</p></div>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Para o item (d), a função gerar_problema_aleatorio cria instâncias de qualquer tamanho N por M. Os valores são arbitrários, como pede o enunciado, mas com cuidado: como C é positivo, a origem é sempre viável; como todo consumo é positivo, o problema é limitado. E a capacidade de cada recurso é uma fração entre 40% e 80% do que seria gasto produzindo uma unidade de cada produto, para que as restrições realmente importem. As sementes são fixas, então qualquer pessoa reproduz os mesmos problemas.</aside>
+</section>

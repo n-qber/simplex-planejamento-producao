@@ -1,0 +1,24 @@
+<section id="conclusoes">
+<div class="head">
+<p class="eyebrow">Conclusões</p>
+<h2>O que aprendemos e o que fica de fora</h2>
+</div>
+<div class="split" style="grid-template-columns:1.35fr 1fr">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+<div class="card accent rise" style="--i:0"><p class="label">(a) Problema inicial</p><p class="body">Gráfico e Simplex concordam: x* = (4, 2), Z* = 38, em 2 iterações.</p></div>
+<div class="card accent rise" style="--i:1"><p class="label">(b)(c) Implementação</p><p class="body">Tableau matricial em NumPy, validado em 110 instâncias contra o HiGHS.</p></div>
+<div class="card accent rise" style="--i:2"><p class="label">(e) Caso típico</p><p class="body">≈ 0,5·M iterações; tempo ~ M<sup>2,4</sup>, mais sensível a restrições.</p></div>
+<div class="card accent rise" style="--i:3"><p class="label">(e) Pior caso</p><p class="body">Klee-Minty força 2ⁿ − 1 iterações: exponencial no pior caso.</p></div>
+</div>
+<div class="card blue-top rise" style="--i:4; gap:20px">
+<p class="label" style="color:#2F6DB5">Limitações</p>
+<ul class="clean" style="font-size:28px">
+<li>Só a forma canônica: max, Ax ≤ C com C ≥ 0. Restrições ≥ ou = pedem Duas Fases ou Big-M.</li>
+<li>Tableau denso: solvers reais usam Simplex revisado com LU esparsa, ou pontos interiores.</li>
+<li>Tempos dependem do hardware; as tendências se mantêm.</li>
+</ul>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Fechando. No item (a), os dois métodos concordam. Nos itens (b) e (c), temos uma implementação matricial que bate com um solver industrial em todas as instâncias testadas. No item (e), vimos que no caso típico o Simplex é eficiente, com iterações quase lineares e tempo polinomial, mais sensível ao número de restrições; e que no pior caso ele é exponencial. As limitações: tratamos só a forma canônica, que permite começar na origem, e usamos tableau denso, que não escala para problemas industriais esparsos.</aside>
+</section>

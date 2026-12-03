@@ -1,0 +1,35 @@
+<section id="implementacao">
+<div class="head">
+<p class="eyebrow">(b) e (c) Implementação matricial</p>
+<h2>Um tableau em blocos, um pivô vetorizado</h2>
+</div>
+<div class="split" style="grid-template-columns:1fr 1fr; align-items:center">
+<div class="col" style="gap:28px">
+<div class="card blue-top rise" style="--i:0; gap:20px">
+<p class="label" style="color:#2F6DB5">Tableau inicial, (M+1) × (N+M+1)</p>
+<div class="row" style="align-items:center; gap:28px">
+<div class="col" style="gap:0">
+<p class="math" style="font-size:36px; white-space:nowrap">[ <span class="blue">A</span> | I | <span class="hl">C</span> ]</p>
+<p class="math" style="font-size:36px; white-space:nowrap">[ −pᵀ | 0 | 0 ]</p>
+</div>
+<p class="math" style="font-size:36px; color:#6B7686">→</p>
+<table class="t" style="font-size:24px; border-collapse:collapse">
+<tr class="hdr"><th style="text-align:right; padding:4px 12px">x₁</th><th style="text-align:right; padding:4px 12px">x₂</th><th style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3">s₁</th><th style="text-align:right; padding:4px 12px">s₂</th><th style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3">C</th></tr>
+<tr><td style="text-align:right; padding:4px 12px; color:#2F6DB5">2</td><td style="text-align:right; padding:4px 12px; color:#2F6DB5">1</td><td style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3">1</td><td style="text-align:right; padding:4px 12px">0</td><td style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3; color:#C4621D">10</td></tr>
+<tr><td style="text-align:right; padding:4px 12px; color:#2F6DB5">1</td><td style="text-align:right; padding:4px 12px; color:#2F6DB5">2</td><td style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3">0</td><td style="text-align:right; padding:4px 12px">1</td><td style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3; color:#C4621D">8</td></tr>
+<tr style="border-top:2px solid #D9D2C3"><td style="text-align:right; padding:4px 12px">−7</td><td style="text-align:right; padding:4px 12px">−5</td><td style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3">0</td><td style="text-align:right; padding:4px 12px">0</td><td style="text-align:right; padding:4px 12px; border-left:2px solid #D9D2C3">0</td></tr>
+</table>
+</div>
+<p class="small">Exemplo: o problema inicial, com N = M = 2.</p>
+</div>
+<div class="card rise" style="--i:1; gap:14px">
+<p class="label">Pivoteamento em uma linha</p>
+<p class="math">T ← T − f · T<i>ℓ</i></p>
+<p class="body">f é a coluna do pivô, com fℓ = 0, depois de normalizar a linha ℓ.</p>
+</div>
+</div>
+<p class="code rise" style="--i:3"><span class="c"># src/simplex.py · simplex_maximizar(p, A, C)</span><br>T[:M, :N] = A<br>T[:M, N:N+M] = np.eye(M)<br>T[:M, -1] = C<br>T[M, :N] = -p<br><br><span class="c"># quem entra: custo reduzido mais negativo</span><br>col = np.argmin(T[M, :-1])<br><span class="c"># quem sai: razão mínima com coluna &gt; 0</span><br>lin = np.argmin(razoes)<br><br><span class="c"># pivô vetorizado (Gauss-Jordan)</span><br>T[lin] /= T[lin, col]<br>T -= np.outer(fatores, T[lin])</p>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Para os itens (b) e (c), escrevemos o Simplex do zero em NumPy. O tableau é montado em blocos: a matriz de consumos A, a identidade das folgas e o vetor de capacidades C, com os lucros negativos na última linha. À direita do bloco genérico está o exemplo concreto: o tableau inicial do problema do item (a), com A em azul, a identidade das folgas no meio e as capacidades 10 e 8 em laranja; na última linha, os lucros 7 e 5 com sinal trocado. As regras são as mesmas que fizemos à mão: argmin na linha Z para quem entra e teste da razão para quem sai. O pivoteamento inteiro vira uma única operação matricial, um produto externo, sem laço em Python sobre as linhas. A mesma função serve para o problema 2 por 2 e para qualquer tamanho.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="validacao" class="alt">
+<div class="head">
+<p class="eyebrow">Validação</p>
+<h2>Cada resultado conferido com um solver industrial</h2>
+</div>
+<div class="row" style="gap:96px; align-items:center; flex:1">
+<div class="col rise" style="--i:0; gap:8px; width:520px">
+<p class="big">110 / 110</p>
+<p class="lead">instâncias aleatórias dos experimentos deram o mesmo ótimo que o HiGHS (scipy.optimize.linprog)</p>
+</div>
+<div class="col grow" style="gap:24px">
+<div class="card accent rise" style="--i:1"><p class="label">Conferência automática</p><p class="body">Um assert compara o Z* de cada instância com o HiGHS. Se divergir, o notebook para.</p></div>
+<div class="card rise" style="--i:2"><p class="label">Regra de Bland</p><p class="body">Opção que escolhe sempre o menor índice e evita ciclagem em problemas degenerados.</p></div>
+<div class="card rise" style="--i:3"><p class="label">Problema ilimitado</p><p class="body">Se nenhuma razão é válida, a função devolve o status “Ilimitado” em vez de travar.</p></div>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Para ter confiança no código, toda instância usada nos experimentos foi resolvida também pelo HiGHS, o solver que vem no SciPy. Foram 110 instâncias aleatórias, e em todas o ótimo bateu. Além disso a implementação tem a regra de Bland como alternativa, que evita ciclagem quando há degenerescência, e detecta problema ilimitado: quando a coluna que entra não tem nenhum valor positivo, não há quem saia, e o lucro pode crescer sem limite.</aside>
+</section>

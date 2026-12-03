@@ -1,0 +1,73 @@
+{
+  "v": 5,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-12-02T22:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "eb-garamond": {
+      "family": "EB Garamond",
+      "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "problema",
+    "inicial",
+    "grafico",
+    "forma-padrao",
+    "tableaux",
+    "resultado-a",
+    "implementacao",
+    "validacao",
+    "gerador",
+    "metodologia",
+    "res-quadrado",
+    "res-nm",
+    "klee-minty",
+    "obrigado",
+    "conclusoes",
+    "demo"
+  ],
+  "sections": {
+    "s1": {
+      "description": "O problema de planejamento de produção e o roteiro das atividades.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Item (a): o problema inicial pelos métodos gráfico e Simplex.",
+      "start": "grafico"
+    },
+    "s3": {
+      "description": "Itens (b), (c) e (d): implementação matricial, validação e gerador de instâncias.",
+      "start": "implementacao"
+    },
+    "s4": {
+      "description": "Item (e): tempo, iterações e comportamento conforme a dimensão cresce.",
+      "start": "metodologia"
+    },
+    "s5": {
+      "before": null,
+      "description": "Demonstração no Colab, conclusões e encerramento.",
+      "start": "obrigado"
+    }
+  },
+  "title": "Planejamento de Produção com o Método Simplex"
+}

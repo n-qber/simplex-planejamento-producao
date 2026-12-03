@@ -1,0 +1,23 @@
+<section id="forma-padrao">
+<div class="head">
+<p class="eyebrow">(a) Método Simplex</p>
+<h2>Forma padrão e as regras de cada iteração</h2>
+</div>
+<div class="split" style="grid-template-columns:1fr 1.15fr">
+<div class="card blue-top rise" style="--i:0; justify-content:center; gap:18px">
+<p class="label" style="color:#2F6DB5">Folgas sₖ ≥ 0 = sobra do recurso k</p>
+<p class="math">2x₁ + x₂ + s₁ = 10</p>
+<p class="math">x₁ + 2x₂ + s₂ = 8</p>
+<p class="math">Z − 7x₁ − 5x₂ = 0</p>
+<p class="body" style="font-size:28px; line-height:1.45">Base inicial: s₁ = 10, s₂ = 8 e x = 0, ou seja, o vértice da origem.</p>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+<div class="card rise" style="--i:1"><p class="label">1 · Quem entra</p><p class="body">Coluna com o coeficiente mais negativo na linha Z (regra de Dantzig).</p></div>
+<div class="card rise" style="--i:2"><p class="label">2 · Quem sai</p><p class="body">Linha com a menor razão RHS / aᵢ, só entre aᵢ &gt; 0.</p></div>
+<div class="card rise" style="--i:3"><p class="label">3 · Pivoteamento</p><p class="body">Divide a linha pelo pivô e zera o resto da coluna (Gauss-Jordan).</p></div>
+<div class="card rise" style="--i:4"><p class="label">4 · Parada</p><p class="body">Nenhum coeficiente negativo na linha Z: a solução é ótima.</p></div>
+</div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Para o Simplex, cada desigualdade vira igualdade com uma variável de folga, que mede quanto sobra do recurso. Começamos sem produzir nada: as folgas formam a base, e isso é o vértice da origem. Cada iteração tem quatro passos: escolher quem entra (o lucro marginal mais negativo na linha Z), quem sai (teste da razão mínima, que garante continuar viável), pivotear, e parar quando a linha Z não tem mais negativos.</aside>
+</section>

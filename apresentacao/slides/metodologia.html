@@ -1,0 +1,19 @@
+<section id="metodologia" class="alt">
+<div class="head">
+<p class="eyebrow">(e) Metodologia dos experimentos</p>
+<h2>Três varreduras para separar os efeitos</h2>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px">
+<div class="card accent rise" style="--i:0"><p class="label">1 · Quadrada</p><p class="math-sm">N = M de 5 a 300</p><p class="body">Como tudo escala junto.</p></div>
+<div class="card blue-top rise" style="--i:1"><p class="label" style="color:#2F6DB5">2 · Só variáveis</p><p class="math-sm">M = 50, N de 10 a 400</p><p class="body">Efeito de ter mais produtos.</p></div>
+<div class="card blue-top rise" style="--i:2"><p class="label" style="color:#2F6DB5">3 · Só restrições</p><p class="math-sm">N = 50, M de 10 a 400</p><p class="body">Efeito de ter mais recursos.</p></div>
+</div>
+<div class="grow"></div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px; border-top:2px solid #D9D2C3; padding-top:32px">
+<div class="col rise" style="--i:3; gap:6px"><h3>5 instâncias por ponto</h3><p class="lead" style="font-size:28px">Média das iterações.</p></div>
+<div class="col rise" style="--i:4; gap:6px"><h3>Mediana do tempo</h3><p class="lead" style="font-size:28px">Menos sensível ao ruído do sistema.</p></div>
+<div class="col rise" style="--i:5; gap:6px"><h3>HiGHS como referência</h3><p class="lead" style="font-size:28px">Mesmas instâncias, tempo medido junto.</p></div>
+</div>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Para o item (e) fizemos três varreduras. A primeira aumenta tudo junto, com N igual a M. Mas o enunciado fala em variar o número de variáveis e o de restrições, então separamos: uma varredura só com mais produtos e outra só com mais recursos, fixando a outra dimensão em 50. Cada ponto é a média de 5 instâncias; para o tempo usamos a mediana, que sofre menos com ruído do computador. E medimos o HiGHS nas mesmas instâncias, como referência. Os tempos são do nosso computador; no Colab os números mudam um pouco, mas as tendências se mantêm.</aside>
+</section>

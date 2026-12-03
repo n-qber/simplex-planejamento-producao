@@ -1,0 +1,41 @@
+<section id="tableaux" class="alt">
+<div class="head">
+<p class="eyebrow">(a) Método Simplex</p>
+<h2>Três tableaux até o ótimo</h2>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; flex:1">
+<div class="card rise" style="--i:0; gap:20px">
+<p class="label">Iteração 0 · (0, 0) · Z = 0</p>
+<table class="t" style="font-size:24px">
+<tr class="hdr"><th>Base</th><th style="text-align:right">x₁</th><th style="text-align:right">x₂</th><th style="text-align:right">s₁</th><th style="text-align:right">s₂</th><th style="text-align:right">RHS</th></tr>
+<tr><td>s₁</td><td style="text-align:right; color:#C4621D">2</td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">10</td></tr>
+<tr><td>s₂</td><td style="text-align:right">1</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">8</td></tr>
+<tr><td>Z</td><td style="text-align:right; color:#C4621D">−7</td><td style="text-align:right">−5</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+</table>
+<p class="body" style="font-size:26px">Entra <b>x₁</b> (−7). Razões 10/2 = 5 e 8/1 = 8: sai <b>s₁</b>. Pivô 2.</p>
+</div>
+<div class="card rise" style="--i:1; gap:20px">
+<p class="label">Iteração 1 · (5, 0) · Z = 35</p>
+<table class="t" style="font-size:24px">
+<tr class="hdr"><th>Base</th><th style="text-align:right">x₁</th><th style="text-align:right">x₂</th><th style="text-align:right">s₁</th><th style="text-align:right">s₂</th><th style="text-align:right">RHS</th></tr>
+<tr><td>x₁</td><td style="text-align:right">1</td><td style="text-align:right">0,5</td><td style="text-align:right">0,5</td><td style="text-align:right">0</td><td style="text-align:right">5</td></tr>
+<tr><td>s₂</td><td style="text-align:right">0</td><td style="text-align:right; color:#C4621D">1,5</td><td style="text-align:right">−0,5</td><td style="text-align:right">1</td><td style="text-align:right">3</td></tr>
+<tr><td>Z</td><td style="text-align:right">0</td><td style="text-align:right; color:#C4621D">−1,5</td><td style="text-align:right">3,5</td><td style="text-align:right">0</td><td style="text-align:right">35</td></tr>
+</table>
+<p class="body" style="font-size:26px">Entra <b>x₂</b> (−1,5). Razões 10 e 2: sai <b>s₂</b>. Pivô 1,5.</p>
+</div>
+<div class="card accent rise" style="--i:2; gap:20px">
+<p class="label">Iteração 2 · (4, 2) · Z = 38</p>
+<table class="t" style="font-size:24px">
+<tr class="hdr"><th>Base</th><th style="text-align:right">x₁</th><th style="text-align:right">x₂</th><th style="text-align:right">s₁</th><th style="text-align:right">s₂</th><th style="text-align:right">RHS</th></tr>
+<tr><td>x₁</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">2/3</td><td style="text-align:right">−1/3</td><td style="text-align:right">4</td></tr>
+<tr><td>x₂</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">−1/3</td><td style="text-align:right">2/3</td><td style="text-align:right">2</td></tr>
+<tr class="win"><td>Z</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">3</td><td style="text-align:right">1</td><td style="text-align:right">38</td></tr>
+</table>
+<p class="body" style="font-size:26px">Linha Z sem negativos: <b>ótimo</b>.</p>
+</div>
+</div>
+<p class="small">Em laranja: o pivô e o coeficiente que decide quem entra.</p>
+<div class="footer"><p>Problema 2 · Planejamento de Produção</p><div class="pageno"></div></div>
+<aside>Aqui estão os tableaux. Na iteração 0, o −7 é o mais negativo, então x₁ entra; a menor razão é 5, na linha de s₁, que sai. Pivô 2. Depois de pivotear estamos em (5, 0) com lucro 35. Ainda há −1,5 na coluna de x₂, então ele entra e s₂ sai, com pivô 1,5. Na iteração 2 a linha Z só tem valores não negativos: chegamos em (4, 2) com Z = 38, o mesmo resultado do método gráfico. O programa imprime exatamente essas tabelas, como mostramos no Colab.</aside>
+</section>
