@@ -6,3 +6,9 @@ __pycache__/
 
 # material da disciplina (fica fora do repositório público)
 Problemas_programacao.pdf
+
+# Manim: cache e rascunhos (só o vídeo final em 1080p é versionado)
+video_teste/media/*
+!video_teste/media/videos/
+video_teste/media/videos/**/partial_movie_files/
+video_teste/media/videos/**/480p15/
