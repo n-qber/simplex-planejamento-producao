@@ -1,6 +1,11 @@
 # Apresentação
 
-Fonte dos 17 slides usados na apresentação de 03/12/2026.
+Slides da apresentação de 03/12/2026.
+
+- [`apresentacao.pdf`](apresentacao.pdf): os 17 slides em PDF.
+- [`apresentacao.pptx`](apresentacao.pptx): os mesmos slides em PowerPoint, com as notas do apresentador. Cada slide é uma imagem, então o texto não é editável.
+
+Fonte dos slides:
 
 - `deck.json`: título, ordem dos slides, seções e fontes.
 - `deck.css`: estilo compartilhado (paleta, tipografia, cards, tabelas).
