@@ -274,8 +274,52 @@ T_0 = \left[\begin{array}{cc|c}
 \in \mathbb{R}^{(M+1) \times (N+M+1)}
 $$
 
+**Exemplo (problema inicial, $N = M = 2$).** Para $\max\ 7x_1 + 5x_2$ s.a. $2x_1 + x_2 \le 10$, $x_1 + 2x_2 \le 8$:
+
+$$
+\mathbf{p} = \begin{bmatrix} 7 \\ 5 \end{bmatrix}, \qquad
+\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
+\mathbf{C} = \begin{bmatrix} 10 \\ 8 \end{bmatrix}
+$$
+
+Cada bloco ocupa o seu lugar no tableau: $\mathbf{A}$ nas colunas de $x$, a identidade nas colunas das folgas,
+$\mathbf{C}$ no lado direito e $-\mathbf{p}^\top$ na linha $Z$:
+
+$$
+T_0 = \left[\begin{array}{cc|cc|c}
+\overset{x_1}{2} & \overset{x_2}{1} & \overset{s_1}{1} & \overset{s_2}{0} & \overset{\text{RHS}}{10} \\
+1 & 2 & 0 & 1 & 8 \\ \hline
+-7 & -5 & 0 & 0 & 0
+\end{array}\right]
+\begin{array}{l} \leftarrow s_1 \\ \leftarrow s_2 \\ \leftarrow Z \end{array}
+\in \mathbb{R}^{3 \times 5}
+$$
+
 O pivoteamento é uma única operação matricial: depois de normalizar a linha do pivô $\ell$,
 $T \leftarrow T - \mathbf{f}\,T_\ell$, onde $\mathbf{f}$ é a coluna do pivô (com $f_\ell = 0$).
+
+**No exemplo**, a 1ª iteração tem pivô na linha $\ell = 1$, coluna $x_1$. Dividindo a linha 1 por 2,
+$T_\ell = \begin{bmatrix} 1 & 0{,}5 & 0{,}5 & 0 & 5 \end{bmatrix}$ e $\mathbf{f} = (0,\ 1,\ -7)^\top$, então
+
+$$
+T_1 =
+\underbrace{\left[\begin{array}{cccc|c}
+1 & 0{,}5 & 0{,}5 & 0 & 5 \\
+1 & 2 & 0 & 1 & 8 \\
+-7 & -5 & 0 & 0 & 0
+\end{array}\right]}_{\text{linha 1 já dividida}}
+-
+\begin{bmatrix} 0 \\ 1 \\ -7 \end{bmatrix}
+\begin{bmatrix} 1 & 0{,}5 & 0{,}5 & 0 & 5 \end{bmatrix}
+=
+\left[\begin{array}{cccc|c}
+1 & 0{,}5 & 0{,}5 & 0 & 5 \\
+0 & 1{,}5 & -0{,}5 & 1 & 3 \\
+0 & -1{,}5 & 3{,}5 & 0 & 35
+\end{array}\right],
+$$
+
+que é exatamente o tableau da Iteração 1 feito à mão na Seção 3.
 
 A mesma função resolve o problema $2 \times 2$ e qualquer problema $N \times M$, o que cobre os itens (b) e (c).
 Ela aceita também a **regra de Bland** (entra a primeira coluna negativa), que evita ciclagem em problemas degenerados.
@@ -316,6 +360,29 @@ print("Bland     ->", simplex_maximizar(p, A, C, regra="bland"))
 
 # max x1 + x2  s.a.  x1 - x2 <= 1: x2 pode crescer sem limite
 print("Ilimitado ->", simplex_maximizar([1, 1], [[1, -1]], [1]).status)
+''')
+
+md(r"""
+### Animação: o código executando no tableau
+
+O vídeo abaixo (feito com [Manim](https://www.manim.community/)) mostra, lado a lado, cada linha de
+`simplex_maximizar` (numa versão condensada, sem a regra de Bland e o caso ilimitado) e o efeito dela no
+tableau do problema inicial: montagem de $T_0$ em blocos, escolha de quem entra e de quem sai, pivoteamento
+e o ótimo $x^* = (4, 2)$, $Z^* = 38$. O código da animação está em `video_teste/simplex_codigo_tableau.py`.
+""")
+
+code(rf'''
+import os
+import urllib.request
+from IPython.display import Video
+
+VIDEO = "video_teste/media/videos/simplex_codigo_tableau/1080p60/SimplexCodigoTableau.mp4"
+if not os.path.exists(VIDEO):  # no Colab o repositório não está no disco: baixa do GitHub
+    url = "https://github.com/{REPO}/raw/main/" + VIDEO
+    VIDEO = "SimplexCodigoTableau.mp4"
+    urllib.request.urlretrieve(url, VIDEO)
+
+Video(VIDEO, embed=True, width=900)
 ''')
 
 # =============================================================================

@@ -2,8 +2,9 @@
 
 Problema inicial:  max 7x1 + 5x2  s.a.  2x1 + x2 <= 10,  x1 + 2x2 <= 8,  x >= 0.
 
-Renderizar:
-    nix shell nixpkgs#manim -c manim -qh simplex_codigo_tableau.py SimplexCodigoTableau
+Renderizar (dentro de video_teste/):
+    FONTCONFIG_FILE=$PWD/fonts/fonts.conf \
+        nix shell nixpkgs#manim -c manim -qh simplex_codigo_tableau.py SimplexCodigoTableau
 """
 from fractions import Fraction as F
 
@@ -15,7 +16,13 @@ C_SAI = "#FF7A7A"
 C_PIVO = "#7CFC9A"
 C_HL = "#3A5BA0"
 C_DIM = GREY_B
-MONO = "DejaVu Sans Mono"
+MONO = "Cascadia Mono"   # fontes em ./fonts (carregadas via FONTCONFIG_FILE)
+
+
+def mono(texto, font_size, **kw):
+    """Text monoespaçado renderizado grande e reduzido: evita o espaçamento
+    irregular entre letras que o Pango produz em tamanhos pequenos."""
+    return Text(texto, font=MONO, font_size=4 * font_size, **kw).scale(0.25)
 
 CODIGO = '''\
 def simplex_maximizar(p, A, C):
@@ -75,7 +82,7 @@ class SimplexCodigoTableau(Scene):
         return np.array([x, y, 0])
 
     def num(self, v, r, c, color=WHITE):
-        t = Text(fmt(v), font=MONO, font_size=20, color=color)
+        t = mono(fmt(v), 20, color=color)
         return t.move_to(self.cpos(r, c))
 
     # ── Código ───────────────────────────────────────────────────────────
@@ -106,8 +113,8 @@ class SimplexCodigoTableau(Scene):
     def construct(self):
         # Abertura: o problema
         titulo = Text("Simplex: código  ×  tableau", font_size=40)
-        rotulos = VGroup(Text("max", font=MONO, font_size=28), Text("s.a.", font=MONO, font_size=28))
-        corpo = VGroup(*[Text(t, font=MONO, font_size=28) for t in
+        rotulos = VGroup(mono("max", 28), mono("s.a.", 28))
+        corpo = VGroup(*[mono(t, 28) for t in
                          ["Z = 7x1 + 5x2", "2x1 + x2 ≤ 10", "x1 + 2x2 ≤ 8", "x1, x2 ≥ 0"]]
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         rotulos[1].next_to(corpo[1], LEFT, buff=0.3)
@@ -125,7 +132,7 @@ class SimplexCodigoTableau(Scene):
         self.code = Code(
             code_string=CODIGO, language="python", formatter_style="monokai",
             background="window",
-            paragraph_config={"font": MONO, "font_size": 15, "line_spacing": 0.55},
+            paragraph_config={"font": MONO, "font_size": 24, "line_spacing": 0.55},
         )
         self.code.scale_to_fit_height(7.4).to_edge(LEFT, buff=0.2)
         if self.code.width > 6.6:
@@ -150,7 +157,7 @@ class SimplexCodigoTableau(Scene):
 
         # ── 1) Tableau inicial ───────────────────────────────────────────
         self.play(Transform(self.hl_rect, self.line_rect(L_ZEROS)), run_time=0.4)
-        header = VGroup(*[Text(h, font=MONO, font_size=20, color=C_DIM).move_to(self.cpos(-1, c))
+        header = VGroup(*[mono(h, 20, color=C_DIM).move_to(self.cpos(-1, c))
                           for c, h in enumerate(COLS)])
         T = [[F(0)] * 5 for _ in range(3)]
         cells = [[self.num(0, r, c, color=GREY_D) for c in range(5)] for r in range(3)]
@@ -185,9 +192,9 @@ class SimplexCodigoTableau(Scene):
         # Rótulos da base
         self.hl(L_BASE)
         base = [2, 3]
-        labels = [Text(NOMES[b], font=MONO, font_size=22, color=C_DIM).move_to(self.cpos(k, -1) + LEFT * 0.25)
+        labels = [mono(NOMES[b], 22, color=C_DIM).move_to(self.cpos(k, -1) + LEFT * 0.25)
                   for k, b in enumerate(base)]
-        zlab = Text("Z", font=MONO, font_size=22, color=C_DIM).move_to(self.cpos(2, -1) + LEFT * 0.25)
+        zlab = mono("Z", 22, color=C_DIM).move_to(self.cpos(2, -1) + LEFT * 0.25)
         self.play(LaggedStart(*[FadeIn(l, shift=RIGHT * 0.2) for l in labels + [zlab]], lag_ratio=0.2))
         self.status("base = {s1, s2}   →   x = (0, 0),  Z = 0")
         self.wait(1)
@@ -233,7 +240,7 @@ class SimplexCodigoTableau(Scene):
 
             # 3) razão mínima
             self.hl(L_RAZOES)
-            rhead = Text("razão", font=MONO, font_size=20, color=C_DIM).move_to(self.cpos(-1, 5))
+            rhead = mono("razão", 20, color=C_DIM).move_to(self.cpos(-1, 5))
             ratios, rtexts = [], []
             for k in range(M):
                 a = T[k][col]
@@ -243,7 +250,7 @@ class SimplexCodigoTableau(Scene):
                 else:
                     ratios.append(None)
                     s = "—"
-                rtexts.append(Text(s, font=MONO, font_size=18, color=C_DIM).move_to(self.cpos(k, 5) + RIGHT * 0.2))
+                rtexts.append(mono(s, 18, color=C_DIM).move_to(self.cpos(k, 5) + RIGHT * 0.2))
             self.play(FadeIn(rhead), LaggedStart(*[FadeIn(t, shift=LEFT * 0.2) for t in rtexts], lag_ratio=0.3))
 
             self.hl(L_LIN)
@@ -274,9 +281,9 @@ class SimplexCodigoTableau(Scene):
             self.hl(L_FAT, L_FAT0)
             fatores = [T[r][col] for r in range(M + 1)]
             fatores[lin] = F(0)
-            fhead = Text("fator", font=MONO, font_size=20, color=ORANGE).move_to(self.cpos(-1, 5))
+            fhead = mono("fator", 20, color=ORANGE).move_to(self.cpos(-1, 5))
             fat_txt = VGroup(*[
-                Text(fmt(fatores[r]), font=MONO, font_size=20,
+                mono(fmt(fatores[r]), 20,
                      color=ORANGE if r != lin else GREY_D).move_to(self.cpos(r, 5))
                 for r in range(M + 1)])
             self.play(FadeOut(rhead), FadeOut(VGroup(*rtexts)), FadeIn(fhead), FadeIn(fat_txt), run_time=0.5)
@@ -296,7 +303,7 @@ class SimplexCodigoTableau(Scene):
 
             self.hl(L_BASEUPD)
             base[lin] = col
-            new_lab = Text(NOMES[col], font=MONO, font_size=22, color=C_ENTRA).move_to(labels[lin])
+            new_lab = mono(NOMES[col], 22, color=C_ENTRA).move_to(labels[lin])
             self.play(Transform(labels[lin], new_lab), run_time=0.6)
 
             # Limpa marcações e mostra a solução corrente
@@ -317,8 +324,8 @@ class SimplexCodigoTableau(Scene):
         rhs_box = SurroundingRectangle(VGroup(*[cells[r][4] for r in range(M + 1)]), color=C_PIVO, buff=0.1)
         self.play(Create(rhs_box))
         final = VGroup(
-            Text(f"x* = ({fmt(x[0])}, {fmt(x[1])})", font=MONO, font_size=30, color=C_PIVO),
-            Text(f"Z* = {fmt(T[M][4])}", font=MONO, font_size=30, color=C_PIVO),
+            mono(f"x* = ({fmt(x[0])}, {fmt(x[1])})", 30, color=C_PIVO),
+            mono(f"Z* = {fmt(T[M][4])}", 30, color=C_PIVO),
         ).arrange(DOWN, buff=0.15).move_to([3.4, -2.75, 0])
         self.play(FadeOut(self.status_txt), FadeIn(final, shift=UP * 0.2))
         sombra = Text("preços-sombra: s1 → 3,  s2 → 1", font_size=20, color=C_DIM).next_to(final, DOWN, buff=0.15)

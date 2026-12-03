@@ -31,7 +31,22 @@ class ResultadoSimplex:
 
 # %% tableau_df
 def tableau_para_dataframe(tableau, base, N, M):
-    """Converte o tableau NumPy numa tabela legível (pandas)."""
+    """Converte o tableau NumPy numa tabela legível (pandas).
+
+    Exemplo (problema inicial, N = M = 2, tableau T0 com as folgas na base):
+
+        >>> T0 = np.array([[ 2,  1, 1, 0, 10],   # 2x1 +  x2 + s1      = 10
+        ...                [ 1,  2, 0, 1,  8],   #  x1 + 2x2      + s2 =  8
+        ...                [-7, -5, 0, 0,  0]],  #  Z - 7x1 - 5x2      =  0
+        ...               dtype=float)
+        >>> tableau_para_dataframe(T0, base=[2, 3], N=2, M=2)
+             x1   x2   s1   s2   RHS
+        s1  2.0  1.0  1.0  0.0  10.0
+        s2  1.0  2.0  0.0  1.0   8.0
+        Z  -7.0 -5.0  0.0  0.0   0.0
+
+    `base` guarda o índice da coluna básica de cada linha: [2, 3] = [s1, s2].
+    """
     colunas = [f"x{j + 1}" for j in range(N)] + [f"s{k + 1}" for k in range(M)] + ["RHS"]
     nomes = colunas[:-1]
     linhas = [nomes[b] for b in base] + ["Z"]
